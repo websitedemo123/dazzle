@@ -46,15 +46,47 @@ function loadInitialState(): PersistedState {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
       if (Array.isArray(parsed.products) && parsed.products.length > 0) {
+        const seedImageById = new Map(INITIAL_PRODUCTS.map((p) => [p.id, p.imageSrc]));
+        const seedSliderImageById = new Map(INITIAL_SLIDERS.map((s) => [s.id, s.imageSrc]));
+
+        const needsImageUpgrade = (src?: string) => !src || src.startsWith('/src/assets/images/');
+
+        const products = parsed.products.map((p) => {
+          const seedImg = seedImageById.get(p.id);
+          if (seedImg && needsImageUpgrade(p.imageSrc)) {
+            return { ...p, imageSrc: seedImg };
+          }
+          return p;
+        });
+
+        const sliders = (parsed.sliders ?? INITIAL_SLIDERS).map((s) => {
+          const seedImg = seedSliderImageById.get(s.id);
+          if (seedImg && needsImageUpgrade(s.imageSrc)) {
+            return { ...s, imageSrc: seedImg };
+          }
+          return s;
+        });
+
+        const orders = (parsed.orders ?? INITIAL_ORDERS).map((o) => ({
+          ...o,
+          items: o.items.map((item) => {
+            const seedImg = seedImageById.get(item.productId);
+            if (seedImg && needsImageUpgrade(item.imageSrc)) {
+              return { ...item, imageSrc: seedImg };
+            }
+            return item;
+          }),
+        }));
+
         return {
-          products: parsed.products,
+          products,
           categories: parsed.categories ?? INITIAL_CATEGORIES,
           brands: parsed.brands ?? INITIAL_BRANDS,
-          orders: parsed.orders ?? INITIAL_ORDERS,
+          orders,
           coupons: parsed.coupons ?? INITIAL_COUPONS,
           expenses: parsed.expenses ?? INITIAL_EXPENSES,
           reviews: parsed.reviews ?? INITIAL_REVIEWS,
-          sliders: parsed.sliders ?? INITIAL_SLIDERS,
+          sliders,
           settings: parsed.settings ?? INITIAL_SETTINGS,
           cart: parsed.cart ?? [],
         };

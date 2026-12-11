@@ -10,12 +10,18 @@ import type {
   StoreSettings,
 } from '../types/store';
 
-export const IMG_HERO_PHONE = 'assets/images/hero_flagship_phone_1796908677865.jpg';
-export const IMG_HERO_MACBOOK = 'assets/images/hero_macbook_air_1796908679545.jpg';
-export const IMG_GAMING_LAPTOP = 'assets/images/prod_gaming_laptop_1796908680086.jpg';
-export const IMG_ULTRABOOK = 'assets/images/prod_slim_ultrabook_1796908678996.jpg';
-export const IMG_SMART_WATCH = 'assets/images/prod_smart_watch_1796908679690.jpg';
-export const IMG_WIRELESS_AUDIO = 'assets/images/prod_wireless_audio_1796908680540.jpg';
+export const IMG_HERO_PHONE = 'assets/images/galaxy-s26-ultra.jpg';
+export const IMG_HERO_MACBOOK = 'assets/images/macbook-air-m5.jpg';
+export const IMG_GAMING_LAPTOP = 'assets/images/hp-victus-15.jpg';
+export const IMG_CYBER_LAPTOP = 'assets/images/cyber-gaming-laptop.jpg';
+export const IMG_ULTRABOOK = 'assets/images/slim-ultrabook.jpg';
+export const IMG_SMART_WATCH = 'assets/images/zeblaze-smart-watch.jpg';
+export const IMG_WIRELESS_AUDIO = 'assets/images/sony-wh1000xm5.jpg';
+export const IMG_TWS_EARBUDS = 'assets/images/mibro-earbuds-5.jpg';
+export const IMG_SMART_TV = 'assets/images/xiaomi-tv-mini-led.jpg';
+export const IMG_PARTY_SPEAKER = 'assets/images/jbl-partybox-720.jpg';
+export const IMG_AMOLED_TABLET = 'assets/images/galaxy-tab-s10-ultra.jpg';
+export const IMG_SMART_GLASSES = 'assets/images/vision-smart-glasses.jpg';
 
 export const INITIAL_SETTINGS: StoreSettings = {
   storeName: 'dazzle™',
@@ -228,7 +234,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isHotDeal: true,
     isNewArrival: true,
     isTopSelling: true,
-    imageSrc: IMG_ULTRABOOK,
+    imageSrc: IMG_HERO_MACBOOK,
     visualVariant: 'ultrabook',
     rating: 4.9,
     reviewCount: 12,
@@ -392,7 +398,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isHotDeal: true,
     isNewArrival: true,
     isTopSelling: true,
-    imageSrc: IMG_GAMING_LAPTOP,
+    imageSrc: IMG_CYBER_LAPTOP,
     visualVariant: 'gaming_laptop',
     rating: 4.9,
     reviewCount: 9,
@@ -428,7 +434,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isHotDeal: false,
     isNewArrival: true,
     isTopSelling: true,
-    imageSrc: IMG_GAMING_LAPTOP,
+    imageSrc: IMG_CYBER_LAPTOP,
     visualVariant: 'gaming_laptop',
     rating: 5.0,
     reviewCount: 4,
@@ -499,6 +505,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isHotDeal: true,
     isNewArrival: true,
     isTopSelling: true,
+    imageSrc: IMG_TWS_EARBUDS,
     visualVariant: 'earbuds_svg',
     rating: 4.5,
     reviewCount: 31,
@@ -568,6 +575,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isHotDeal: true,
     isNewArrival: true,
     isTopSelling: true,
+    imageSrc: IMG_SMART_TV,
     visualVariant: 'smart_tv_svg',
     rating: 4.9,
     reviewCount: 7,
@@ -602,6 +610,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isHotDeal: true,
     isNewArrival: false,
     isTopSelling: true,
+    imageSrc: IMG_PARTY_SPEAKER,
     visualVariant: 'party_speaker_svg',
     rating: 4.8,
     reviewCount: 11,
@@ -636,6 +645,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isHotDeal: false,
     isNewArrival: true,
     isTopSelling: false,
+    imageSrc: IMG_AMOLED_TABLET,
     visualVariant: 'tablet_svg',
     rating: 4.8,
     reviewCount: 5,
@@ -670,6 +680,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isHotDeal: false,
     isNewArrival: true,
     isTopSelling: false,
+    imageSrc: IMG_SMART_GLASSES,
     visualVariant: 'smart_glasses_svg',
     rating: 4.6,
     reviewCount: 3,
@@ -756,6 +767,7 @@ export const INITIAL_ORDERS: Order[] = [
         price: 1192,
         quantity: 2,
         visualVariant: 'earbuds_svg',
+        imageSrc: IMG_TWS_EARBUDS,
       },
     ],
     subtotal: 32361,

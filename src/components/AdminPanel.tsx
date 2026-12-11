@@ -80,6 +80,7 @@ export function AdminPanel({ activeTab }: { activeTab: AdminTab }) {
   const [pPrice, setPPrice] = useState('');
   const [pRegularPrice, setPRegularPrice] = useState('');
   const [pStock, setPStock] = useState('10');
+  const [pImageSrc, setPImageSrc] = useState('');
   const [pDesc, setPDesc] = useState('');
   const [pHot, setPHot] = useState(false);
 
@@ -183,6 +184,18 @@ export function AdminPanel({ activeTab }: { activeTab: AdminTab }) {
     const price = Number(pPrice);
     const regular = Number(pRegularPrice) || price;
     if (!pName.trim() || !price) return;
+    const defaultImageByCategory: Record<string, string> = {
+      Phones: 'assets/images/galaxy-s26-ultra.jpg',
+      Laptop: 'assets/images/slim-ultrabook.jpg',
+      'Smart Watch': 'assets/images/zeblaze-smart-watch.jpg',
+      Sounds: 'assets/images/sony-wh1000xm5.jpg',
+      'Smart TV': 'assets/images/xiaomi-tv-mini-led.jpg',
+      Tablet: 'assets/images/galaxy-tab-s10-ultra.jpg',
+      Gadget: 'assets/images/vision-smart-glasses.jpg',
+      Accessories: 'assets/images/mibro-earbuds-5.jpg',
+    };
+    const resolvedImage = pImageSrc.trim() || defaultImageByCategory[pCategory] || 'assets/images/galaxy-s26-ultra.jpg';
+
     addProduct({
       slug: slugify(pName),
       name: pName.trim(),
@@ -194,6 +207,7 @@ export function AdminPanel({ activeTab }: { activeTab: AdminTab }) {
       isHotDeal: pHot,
       isNewArrival: true,
       isTopSelling: false,
+      imageSrc: resolvedImage,
       visualVariant:
         pCategory === 'Laptop'
           ? 'ultrabook'
@@ -221,6 +235,7 @@ export function AdminPanel({ activeTab }: { activeTab: AdminTab }) {
     setPName('');
     setPPrice('');
     setPRegularPrice('');
+    setPImageSrc('');
     setPDesc('');
     setTab('products');
   };
@@ -790,6 +805,18 @@ export function AdminPanel({ activeTab }: { activeTab: AdminTab }) {
                     className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm font-mono"
                   />
                 </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Product Image Path (starts with assets/images/)
+                </label>
+                <input
+                  type="text"
+                  value={pImageSrc}
+                  onChange={(e) => setPImageSrc(e.target.value)}
+                  placeholder="assets/images/galaxy-s26-ultra.jpg (optional)"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm font-mono"
+                />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Description</label>

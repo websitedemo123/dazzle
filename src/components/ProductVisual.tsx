@@ -125,15 +125,17 @@ function FallbackIcon({ variant }: { variant: ProductVisualVariant }) {
 }
 
 export function ProductVisual({ variant, imageSrc, alt, className = '' }: ProductVisualProps) {
-  const [imgError, setImgError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imgError = Boolean(imageSrc && failedSrc === imageSrc);
 
   if (imageSrc && !imgError) {
     return (
       <img
+        key={imageSrc}
         src={imageSrc}
         alt={alt}
         referrerPolicy="no-referrer"
-        onError={() => setImgError(true)}
+        onError={() => setFailedSrc(imageSrc)}
         className={`object-contain w-full h-full select-none ${className}`}
       />
     );
