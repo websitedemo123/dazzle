@@ -10,12 +10,12 @@ import type {
   StoreSettings,
 } from '../types/store';
 
-export const IMG_HERO_PHONE = '/src/assets/images/hero_flagship_phone_1796908677865.jpg';
-export const IMG_HERO_MACBOOK = '/src/assets/images/hero_macbook_air_1796908679545.jpg';
-export const IMG_GAMING_LAPTOP = '/src/assets/images/prod_gaming_laptop_1796908680086.jpg';
-export const IMG_ULTRABOOK = '/src/assets/images/prod_slim_ultrabook_1796908678996.jpg';
-export const IMG_SMART_WATCH = '/src/assets/images/prod_smart_watch_1796908679690.jpg';
-export const IMG_WIRELESS_AUDIO = '/src/assets/images/prod_wireless_audio_1796908680540.jpg';
+export const IMG_HERO_PHONE = 'assets/images/hero_flagship_phone_1796908677865.jpg';
+export const IMG_HERO_MACBOOK = 'assets/images/hero_macbook_air_1796908679545.jpg';
+export const IMG_GAMING_LAPTOP = 'assets/images/prod_gaming_laptop_1796908680086.jpg';
+export const IMG_ULTRABOOK = 'assets/images/prod_slim_ultrabook_1796908678996.jpg';
+export const IMG_SMART_WATCH = 'assets/images/prod_smart_watch_1796908679690.jpg';
+export const IMG_WIRELESS_AUDIO = 'assets/images/prod_wireless_audio_1796908680540.jpg';
 
 export const INITIAL_SETTINGS: StoreSettings = {
   storeName: 'dazzle™',
