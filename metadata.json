@@ -1,0 +1,6 @@
+{
+  "name": "dazzle™ — Tech & Electronics Storefront",
+  "description": "Modern electronics e-commerce storefront, order tracking, POS terminal, and store management admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
